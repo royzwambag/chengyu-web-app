@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-rice text-ink font-sans;
+  }
+}
+
+@layer components {
+  /* Calligraphy practice grid (田字格) */
+  .paper-grid {
+    background-color: #F5EDD6;
+    background-image:
+      linear-gradient(#C9A84C40 1px, transparent 1px),
+      linear-gradient(90deg, #C9A84C40 1px, transparent 1px),
+      linear-gradient(#C9A84C20 1px, transparent 1px),
+      linear-gradient(90deg, #C9A84C20 1px, transparent 1px);
+    background-size: 100% 50%, 50% 100%, 100% 50%, 50% 100%;
+  }
+
+  /* Brush-stroke underline animation */
+  .brush-link {
+    @apply relative;
+  }
+  .brush-link::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0;
+    background: #C0392B;
+    transition: width 0.3s ease;
+    border-radius: 1px;
+  }
+  .brush-link:hover::after,
+  .brush-link.active::after {
+    width: 100%;
+  }
+
+  /* Card hover lift */
+  .card-lift {
+    @apply transition-all duration-200;
+  }
+  .card-lift:hover {
+    @apply -translate-y-1 shadow-lg;
+  }
+}
